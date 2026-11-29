@@ -98,7 +98,6 @@ Alternatively, copy .env.example to .env and configure your local database crede
 | database.py | MySQL connection and query execution |
 | queries.py | Embedded SQL queries |
 | analytics.py | Descriptive analytics |
-| test_application.py | Terminal-based application testing |
 | requirements.txt | Python dependencies |
 | .env.example | Database configuration template |
 | run_mac.command | macOS launcher |
