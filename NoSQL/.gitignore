@@ -20,3 +20,7 @@ __MACOSX/
 
 # Compressed archives
 *.zip
+# MongoDB backups
+*.archive
+*.archive.gz
+dump/
