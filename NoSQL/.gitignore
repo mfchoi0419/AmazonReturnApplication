@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database credentials
+.env
+
+# Database backups
+*.sql
+
+# macOS files
+.DS_Store
+__MACOSX/
+
+# IDE settings
+.vscode/
+
+# Compressed archives
+*.zip
