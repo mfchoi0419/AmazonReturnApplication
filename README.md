@@ -111,3 +111,18 @@ Database credentials are configured locally and are not included in the distribu
 ## 9. Compatibility
 
 The application and macOS launcher have been tested on macOS using Python 3.12. The Windows launcher is provided for cross-platform compatibility but has not yet been independently verified on Windows.
+
+## NoSQL Implementation
+
+The project also includes a MongoDB implementation of the Amazon Return Service database.
+
+The NoSQL implementation provides:
+
+- Automated MySQL-to-MongoDB ETL migration
+- Five MongoDB collections containing 554 documents
+- Embedded document modeling and indexing
+- Four MongoDB aggregation queries
+- 18 successful automated validation and query verification tests
+- macOS and Windows execution support
+
+See the [NoSQL Implementation](./NoSQL/README.md) for setup instructions and additional documentation.
