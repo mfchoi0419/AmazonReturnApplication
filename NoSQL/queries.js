@@ -1,4 +1,4 @@
-db.return_orders.aggregate([
+printjson(db.return_orders.aggregate([
     {
         $match: {
             DriverID: 100024,
@@ -28,15 +28,26 @@ db.return_orders.aggregate([
         $unwind: "$Customer"
     },
     {
+        $unwind: "$Items"
+    },
+    {
         $project: {
+            _id: 0,
             ReturnID: "$_id",
             DriverName: "$Driver.DriverName",
             CustomerName: "$Customer.CustomerName",
-            Address: "$Customer.Address",
+            Street: "$Customer.Address.Street",
+            City: "$Customer.Address.City",
+            State: "$Customer.Address.State",
+            ZIP: "$Customer.Address.ZIP",
             DropOffDate: 1,
             DropOffTime: 1,
             HandoffPreference: 1,
-            Items: 1
+            ReturnItemID: "$Items.ReturnItemID",
+            ProductID: "$Items.ProductID",
+            ReturnReason: "$Items.ReturnReason",
+            Quantity: "$Items.Quantity",
+            SupplierReturnDate: "$Items.SupplierReturnDate"
         }
     },
     {
@@ -44,9 +55,9 @@ db.return_orders.aggregate([
             DropOffTime: 1
         }
     }
-]).toArray()
+]).toArray());
 
-db.return_orders.aggregate([
+printjson(db.return_orders.aggregate([
     {
         $unwind: "$Items"
     },
@@ -60,7 +71,7 @@ db.return_orders.aggregate([
     {
         $project: {
             _id: 0,
-            ReturnReasons: "$_id",
+            ReturnReason: "$_id",
             ItemCount: 1,
             TotalQuantity: 1
         }
@@ -70,9 +81,9 @@ db.return_orders.aggregate([
             TotalQuantity: -1
         }
     }
-]).toArray()
+]).toArray());
 
-db.return_orders.aggregate([
+printjson(db.return_orders.aggregate([
     {
         $unwind: "$Items"
     },
@@ -115,9 +126,9 @@ db.return_orders.aggregate([
     {
         $limit: 10
     }
-]).toArray()
+]).toArray());
 
-db.return_orders.aggregate([
+printjson(db.return_orders.aggregate([
     {
         $unwind: "$Items"
     },
@@ -140,11 +151,14 @@ db.return_orders.aggregate([
         }
     },
     {
+        $unwind: "$Warehouse"
+    },
+    {
         $project: {
             _id: 0,
             WarehouseID: "$_id.WarehouseID",
             WarehouseAddress: "$Warehouse.WarehouseAddress",
-            ReturnReasons: "$_id.ReturnReason",
+            ReturnReason: "$_id.ReturnReason",
             ItemCount: 1,
             TotalQuantity: 1
         }
@@ -155,4 +169,4 @@ db.return_orders.aggregate([
             TotalQuantity: -1
         }
     }
-]).toArray()
+]).toArray());
