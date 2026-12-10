@@ -63,7 +63,7 @@ def main():
 
             use_saved_password = st.checkbox(
                 "Use password from local .env file",
-                value=False 
+                value=bool(os.getenv("DB_PASSWORD"))
             )
 
             connect_button = st.form_submit_button(
@@ -113,7 +113,9 @@ def main():
             Queries.TOP_CUSTOMERS
         )
 
-        st.success("Successfully connected to MySQL")
+        st.success(f"Connected to MySQL | "
+                   f"Databse: {st.session_state['db_config']['database']} | "
+                   f"3 SQL queries executed successfully")
 
     except Exception as error:
         st.error(f"Database error: {error}")
